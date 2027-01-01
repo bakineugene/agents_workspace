@@ -1,0 +1,25 @@
+--- a/.cursor/skills/mcp-bench-session/SKILL.md
++++ b/.cursor/skills/mcp-bench-session/SKILL.md
+@@ -8,5 +8,7 @@
+-`.cursor/mcp.json` wires two stdio servers spawned from the repo venv:
+-`boardex-target` (flash/debug, pyOCD built in) and `boardex-logic` (sigrok
+-capture + decode). If their tools are missing, the venv or editable installs
+-are broken — fix per the `pytest-servers` skill, then reload MCP servers in
+-Cursor settings.
++Adapted from Boardex for this notebook. Check whether boardex-target and
++boardex-logic are actually configured. If unavailable, report the missing
++integration. Do not install tools, attach to hardware or change settings
++as part of a review. For physical operations first confirm the requested
++scope, board identity, probe, image and permitted actions. A checkpoint
++can build, flash and reset the target. Never select the first device by
++default. Treat diagnostic hints as hypotheses and close owned sessions.
+@@ -52 +54 @@
+-4. `inconclusive` with `bus_state: idle_bus` → firmware isn't driving the bus;
++4. `inconclusive` with `bus_state: idle_bus` → check signal mapping and firmware activity;
+@@ -54,6 +55,0 @@
+-
+-## Scope
+-
+-These MCP servers are the tool layer — the §5 UI contract does NOT apply to
+-them (BIBLE §10.0). Approval/stop semantics belong to the future
+-`servers/boardex-runner` orchestrator, not to raw bench calls.

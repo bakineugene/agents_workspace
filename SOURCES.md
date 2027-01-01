@@ -8,7 +8,7 @@
 
 ## Каталоги навыков
 
-Восемь выбранных папок скопированы с файлами LICENSE-source. Подробные привязки указаны в Zim/.agents/science-index.tsv.
+При установке восемь выбранных папок дополняются файлами LICENSE-source по правилам skills.lock. Подробные привязки указаны в Zim/.agents/science-index.tsv.
 
 - [K-Dense, Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills/tree/cf1d86a151032053f89089b79f24642240b754cb) — MIT. Включены scientific-critical-thinking, literature-review, citation-management, statistical-analysis, pymatgen.
 - [BaratiLab, Materials Skills](https://github.com/BaratiLab/materials-skills/tree/fe9f6e22f9bb3726676ce71fe911acaf620bb060) — MIT. Включён materials-skills-guide.
@@ -18,7 +18,7 @@
 
 ## Электроника
 
-Исходники лежат в `profiles/electronics/.agents/skills`. В каждом заимствованном навыке сохранён текст лицензии.
+Собственные навыки лежат в `profiles/electronics/.agents/skills`. Загрузчик собирает сторонние навыки с текстами лицензий по skills.lock. Локальные изменения Boardex хранятся в boardex.patch.
 
 - [KiCad Happy, Andrew Klofas](https://github.com/aklofas/kicad-happy/tree/84dd153ff6bb4f9489d8d2d1876bdc94b338bda1/skills) · MIT. Включены 11 каталогов skills со скриптами и справочниками. Копии лицензии названы LICENSE-source.
 - [KiCad Schematic Review, settchan2003](https://github.com/settchan2003-design/kicad-schematic-review-skill/tree/a25c34fe55bd9ce5f2218f833430b58f32b0d082) · MIT. Каталог kicad-schematic-review включает скрипты, требования, agents и references.

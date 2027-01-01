@@ -1,0 +1,79 @@
+[
+  {
+    "url": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
+    "commit": "cf1d86a151032053f89089b79f24642240b754cb",
+    "path": "skills/{name}",
+    "license": "LICENSE.md",
+    "license_as": "LICENSE-source",
+    "skills": {
+      "scientific-critical-thinking": "0c875d4f9c3955a6185191545bf9a6f2f3bfc633967c4b0cacc28028ac96df11",
+      "literature-review": "669f315a753492e4bff2e2008ce656c6658336fa25c6a6ea1dd1a1acc00e9b65",
+      "citation-management": "40ababc2186ef79649d4a6f149b339e9534aba0a7f10902ee399bb82dc85e679",
+      "statistical-analysis": "9a5bf1f93b4e7075e0f3e8c7573e9c126b086f647cb36e609094653fdab13967",
+      "pymatgen": "a2298924edbaca0626b86fea1cb955f36660690d99bb51493f48b7885ccf1e50"
+    }
+  },
+  {
+    "url": "https://github.com/BaratiLab/materials-skills.git",
+    "commit": "fe9f6e22f9bb3726676ce71fe911acaf620bb060",
+    "path": "skills/{name}",
+    "license": "LICENSE",
+    "license_as": "LICENSE-source",
+    "skills": {
+      "materials-skills-guide": "e5b0902c07eeb2d7895df9e362deb4cea101fa71c3910d8600a49e73978f21f7"
+    }
+  },
+  {
+    "url": "https://github.com/hongyu-yu/matsci-ai-skills.git",
+    "commit": "57d2fa9d9e68b939fd54798f7e18bb35f9096365",
+    "path": "skills/{name}",
+    "license": "LICENSE",
+    "license_as": "LICENSE-source",
+    "skills": {
+      "design-of-experiments": "63b363fc3f6d53a6c866e4a23de4523694df151a1c6e4fd9602acd47a30d7b89",
+      "causal-inference-root-cause": "4ccfda9e90c53cadddc9b7716f062d307775c9577b3ddc5a8683ad2c51262199"
+    }
+  },
+  {
+    "url": "https://github.com/aklofas/kicad-happy.git",
+    "commit": "84dd153ff6bb4f9489d8d2d1876bdc94b338bda1",
+    "path": "skills/{name}",
+    "license": "LICENSE",
+    "license_as": "LICENSE-source",
+    "skills": {
+      "kicad": "a162d1579e254c6c2cf39062a714a1c27c5cb7db784bfa5ec01fe85313b9e73a",
+      "spice": "7d9905ee41c972485aebc14ca60cdfdebfd6bc9656eba09b85bf2d3bbdf20d98",
+      "emc": "10d7ca83cc129ba994be473e80eb4b555b73da8ebc7d2de1131cf055c32366ce",
+      "datasheets": "b918604904b52e70812267a8e7e012f698bb47b6be4ef118ec302e72acf1a381",
+      "bom": "4c3687dea43ad879d42a97bc93d91267b2fc6b4060a3461d2b5e5de42df61832",
+      "digikey": "86f3c9befe1cf5141da53cd5210e32dceae178616cd272cf284e86bd8da91896",
+      "mouser": "6df1e02e2b975e39cb742e972f5aa5491e1ed57ce12de761a06d918844f41596",
+      "element14": "20ecdcf455dd02151198b8eaad1f89655cc0bd72c3b0831b04a289ebae81d930",
+      "lcsc": "ba996879ffb583565078a22640c25fed9888db63dc6995f16502f8d66b5e032d",
+      "jlcpcb": "a9ed1deea661fe5b76a4f277596ec15ca450e74c9da160af2a88381387374516",
+      "pcbway": "7763045da1c124f036c2ca197d2e45341202e6add0cb45682f090d9d7bf5bba7"
+    }
+  },
+  {
+    "url": "https://github.com/settchan2003-design/kicad-schematic-review-skill.git",
+    "commit": "a25c34fe55bd9ce5f2218f833430b58f32b0d082",
+    "path": ".",
+    "exclude": [".gitignore"],
+    "license": "LICENSE",
+    "license_as": "LICENSE",
+    "skills": {
+      "kicad-schematic-review": "58efe7885510ed1664b3771b6ea97948f6c772dadd4ac720b5bc75ecae334368"
+    }
+  },
+  {
+    "url": "https://github.com/ankayca/boardex.git",
+    "commit": "ca12fea6bbd3b286a178142dfa9db4b9bc83cfc9",
+    "path": ".cursor/skills/{name}",
+    "license": "LICENSE",
+    "license_as": "LICENSE",
+    "skills": {
+      "mcp-bench-session": "33d0709351423d214ed1a8fa1c0aebea8b15f849d672580c47075532f246c7f8"
+    },
+    "patch": "boardex.patch"
+  }
+]

@@ -1,5 +1,6 @@
-"""Read-only checks for the packaged or installed notebook."""
+"""Verify the packaged or installed notebook and its required skills."""
 import argparse
+from dependencies import prepare
 from notebooks import PROFILES, template, skill_path
 import csv
 import hashlib
@@ -29,6 +30,8 @@ if args.notebook:
 for name in required:
     require((book/name).is_file(), name)
 names = profile["skills"]
+if not args.notebook:
+    prepare(names)
 for name in names:
     path = book/'.agents/skills'/name if args.notebook else skill_path(profile, name)
     p = path/'SKILL.md'

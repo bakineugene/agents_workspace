@@ -5,6 +5,8 @@ import re
 import shutil
 import tempfile
 
+from dependencies import HASHES, cached, prepare
+
 ROOT = Path(__file__).resolve().parent
 PROFILES = json.loads((ROOT / "profiles.json").read_text())
 for field in ("folder", "launcher"):
@@ -22,6 +24,8 @@ def destination(profile):
 
 
 def skill_path(profile, name):
+    if name in HASHES:
+        return cached(name)
     local = template(profile) / ".agents/skills" / name
     return local if local.is_dir() else ROOT / "Zim/.agents/skills" / name
 
@@ -32,6 +36,7 @@ def add_skills(profile):
     if (not (book/'notebook.zim').is_file() or not target.is_dir()
             or any(p.is_symlink() for p in (book, target.parent, target))):
         raise SystemExit(f"Проверьте папку тетради и навыков: {book}")
+    prepare([name for name in profile['skills'] if not (target/name).exists()])
     for name in profile['skills']:
         dest = target / name
         if dest.exists() or dest.is_symlink():
@@ -51,15 +56,21 @@ def install(profile):
     if book.exists():
         print(f"Существующая тетрадь сохранена без изменений: {book}")
         return
+    prepare(profile["skills"])
     book.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=book.parent) as tmp:
         stage = Path(tmp) / 'book'
-        shutil.copytree(template(profile), stage, ignore=shutil.ignore_patterns('.zim', '__pycache__'))
+        def ignore(folder, files):
+            if Path(folder) == template(profile) / '.agents':
+                return {'skills'}
+            return {'.zim', '__pycache__'}
+
+        shutil.copytree(template(profile), stage, ignore=ignore)
         target = stage / '.agents/skills'
         target.mkdir(parents=True, exist_ok=True)
         for name in profile["skills"]:
-            if not (target/name).exists():
-                shutil.copytree(skill_path(profile, name), target/name)
+            shutil.copytree(skill_path(profile, name), target/name,
+                            ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
         if not (stage/'opencode.json').exists():
             shutil.copyfile(ROOT/'Zim/opencode.json', stage/'opencode.json')
         stage.rename(book)
