@@ -1,0 +1,14 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Насколько обоснован вывод? ======
+
+Проверяет, что именно сравнили авторы, сколько было независимых наблюдений и какие ещё факторы могли повлиять на результат.
+
+===== Запрос для помощника =====
+Используй навык scientific-critical-thinking. Открой статью о стали 55SiCr из библиотеки. Достаточно ли данных, чтобы объяснить изменение размеров включений только порядком операций? Раздели наблюдения и интерпретации. Приведи страницы PDF.
+
+===== Источник =====
+[[https://github.com/K-Dense-AI/scientific-agent-skills/blob/cf1d86a151032053f89089b79f24642240b754cb/skills/scientific-critical-thinking/SKILL.md|K-Dense-AI/scientific-agent-skills · scientific-critical-thinking]]
+
+[[:Навыки|Все задачи]] · [[:Главная]]
