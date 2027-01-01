@@ -34,7 +34,7 @@ if [[ $mode == full ]]; then
   sudo apt-get update
   sudo apt-get install -y zim git python3-venv poppler-utils curl ca-certificates desktop-file-utils
 fi
-python3 check.py --profile "$profile"
+if [[ ! -e "$book" ]]; then python3 check.py --profile "$profile"; fi
 python3 notebooks.py "$profile" install
 python3 check.py --profile "$profile" "$book"
 if [[ $mode == --notebook-only ]]; then exit 0; fi
