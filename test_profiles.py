@@ -20,6 +20,18 @@ with tempfile.TemporaryDirectory() as home:
                 index.write_text(index.read_text()+'\nЛичная запись\n')
             assert index.read_text().endswith('Личная запись\n')
         assert {p.parent.name for p in (book/'.agents/skills').glob('*/SKILL.md')} == set(profile['skills'])
+        if key == 'electronics':
+            skills = book/'.agents/skills'
+            assert (skills/'kicad/scripts/analyze_schematic.py').is_file()
+            assert (skills/'kicad-schematic-review/scripts/extract_kicad_sch.py').is_file()
+            (skills/'avr-simavr').rename(Path(home)/'original')
+            local = skills/'stm32-review/SKILL.md'
+            local.write_text('Личная правка')
+            subprocess.run(['python3', 'notebooks.py', key, 'add-skills'], cwd=ROOT,
+                           env=dict(os.environ, HOME=home), check=True)
+            assert local.read_text() == 'Личная правка'
+            assert (skills/'avr-simavr/SKILL.md').read_bytes() == (Path(home)/'original/SKILL.md').read_bytes()
+            assert index.read_text().endswith('Личная запись\n')
         if key in ('general', 'electronics'):
             for page in book.rglob('*.txt'):
                 for link in re.findall(r'\[\[:([^|\]]+)', page.read_text()):

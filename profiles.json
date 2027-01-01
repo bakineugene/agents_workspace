@@ -8,7 +8,7 @@
   "electronics": {
     "source": "profiles/electronics", "folder": "Electronics", "launcher": "lab-electronics",
     "title": "Электроника", "agent_title": "Электроника",
-    "skills": ["datasheet-review", "circuit-debug", "design-of-experiments", "causal-inference-root-cause", "scientific-critical-thinking"]
+    "skills": ["datasheet-review", "circuit-debug", "stm32-review", "avr-simavr", "logic-analyzer", "mcp-bench-session", "kicad-schematic-review", "kicad", "spice", "emc", "datasheets", "bom", "digikey", "mouser", "element14", "lcsc", "jlcpcb", "pcbway", "design-of-experiments", "causal-inference-root-cause", "scientific-critical-thinking"]
   },
   "general": {
     "source": "profiles/general", "folder": "Notebook", "launcher": "lab-notebook",
