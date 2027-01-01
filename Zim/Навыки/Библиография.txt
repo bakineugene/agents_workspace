@@ -1,0 +1,14 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Можно ли доверять списку литературы? ======
+
+Проверяет реквизиты публикаций по DOI, ищет повторы и формирует библиографию. Для внешней проверки нужен интернет.
+
+===== Запрос для помощника =====
+Используй навык citation-management. Сверь DOI, названия, авторов и годы трёх статей из тетради с записями издателей. Покажи расхождения и подготовь библиографию. Не меняй файлы.
+
+===== Источник =====
+[[https://github.com/K-Dense-AI/scientific-agent-skills/blob/cf1d86a151032053f89089b79f24642240b754cb/skills/citation-management/SKILL.md|K-Dense-AI/scientific-agent-skills · citation-management]]
+
+[[:Навыки|Все задачи]] · [[:Главная]]

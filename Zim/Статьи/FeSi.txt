@@ -1,0 +1,12 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Effect of FeSi Alloy Additions and Calcium Treatment on Non-Metallic Inclusions in 304 Stainless Steel during AOD and LF Refining Process ======
+
+Jun Zhai, Chengbin Shi, Weiyun Lang, Yu Zhao, Shijun Wang · Metals 2022, 12(8), 1338
+
+[[./metals-12-01338.pdf|Открыть PDF]]   ·   [[https://doi.org/10.3390/met12081338|DOI 10.3390/met12081338]]
+
+При загрузке сохранены только библиографические данные и оригинал. [[:Промпты:Разбор|Открыть запрос для первого анализа]].
+
+[[:Статьи|К списку статей]]
