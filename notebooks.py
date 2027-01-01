@@ -26,6 +26,24 @@ def skill_path(profile, name):
     return local if local.is_dir() else ROOT / "Zim/.agents/skills" / name
 
 
+def add_skills(profile):
+    book = destination(profile)
+    target = book / '.agents/skills'
+    if (not (book/'notebook.zim').is_file() or not target.is_dir()
+            or any(p.is_symlink() for p in (book, target.parent, target))):
+        raise SystemExit(f"Проверьте папку тетради и навыков: {book}")
+    for name in profile['skills']:
+        dest = target / name
+        if dest.exists() or dest.is_symlink():
+            continue
+        with tempfile.TemporaryDirectory(dir=target) as tmp:
+            stage = Path(tmp) / name
+            shutil.copytree(skill_path(profile, name), stage,
+                            ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+            stage.rename(dest)
+        print(f"Добавлен навык {name}")
+
+
 def install(profile):
     book = destination(profile)
     if book.is_symlink():
@@ -52,11 +70,13 @@ if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("profile", choices=PROFILES)
-    parser.add_argument("operation", choices=["install", "settings"])
+    parser.add_argument("operation", choices=["install", "settings", "add-skills"])
     args = parser.parse_args()
     p = PROFILES[args.profile]
     if args.operation == "install":
         install(p)
+    elif args.operation == "add-skills":
+        add_skills(p)
     else:
         print(destination(p), p["launcher"], p["title"], p["agent_title"],
               int(p.get("science", False)), sep="\n")

@@ -15,3 +15,12 @@
 - [MatSci AI Skills](https://github.com/hongyu-yu/matsci-ai-skills/tree/57d2fa9d9e68b939fd54798f7e18bb35f9096365) — MIT. Включены design-of-experiments и causal-inference-root-cause.
 
 Загружаемые программы и библиотеки распространяются на условиях их правообладателей. Доступность инструкций не предоставляет лицензий на коммерческие инструменты.
+
+## Электроника
+
+Исходники лежат в `profiles/electronics/.agents/skills`. В каждом заимствованном навыке сохранён текст лицензии.
+
+- [KiCad Happy, Andrew Klofas](https://github.com/aklofas/kicad-happy/tree/84dd153ff6bb4f9489d8d2d1876bdc94b338bda1/skills) · MIT. Включены 11 каталогов skills со скриптами и справочниками. Копии лицензии названы LICENSE-source.
+- [KiCad Schematic Review, settchan2003](https://github.com/settchan2003-design/kicad-schematic-review-skill/tree/a25c34fe55bd9ce5f2218f833430b58f32b0d082) · MIT. Каталог kicad-schematic-review включает скрипты, требования, agents и references.
+- [Boardex](https://github.com/ankayca/boardex/tree/ca12fea6bbd3b286a178142dfa9db4b9bc83cfc9/.cursor/skills/mcp-bench-session) · Apache-2.0. Адаптирован mcp-bench-session. Изменены предположения о настройке Cursor, порядок выбора устройства, границы действий и интерпретация диагностики.
+- stm32-review, avr-simavr и logic-analyzer написаны для тетради. Внешние зависимости по выбору пользователя — [simavr](https://github.com/buserror/simavr), [Logic Analyzer MCP](https://github.com/sandraschi/logic-analyzer-mcp/tree/290dedf6c49a3ad1d3a18e1046f2383224dc2970) и серверы Boardex. Их исходники и двоичные файлы не входят в пакет.
