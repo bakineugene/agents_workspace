@@ -1,0 +1,61 @@
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\setsansfont{DejaVu Sans}
+\setmainfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+\newfontfamily\cyrillicfont{DejaVu Sans}[Script=Cyrillic]
+\newfontfamily\cyrillicfontsf{DejaVu Sans}[Script=Cyrillic]
+\newfontfamily\cyrillicfonttt{DejaVu Sans Mono}[Script=Cyrillic]
+\geometry{paperwidth=224mm,paperheight=126mm}
+\usepackage{anyfontsize}
+\usepackage{array}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{17263B}
+\definecolor{muted}{HTML}{617083}
+\definecolor{paper}{HTML}{F7F9FC}
+\definecolor{line}{HTML}{DDE4ED}
+\definecolor{lang}{HTML}{2163AF}
+\definecolor{tech}{HTML}{7651B0}
+\definecolor{meaning}{HTML}{13755D}
+\definecolor{warn}{HTML}{AD5332}
+\definecolor{removedbg}{HTML}{FFF0EB}
+\definecolor{addedbg}{HTML}{E8F5EF}
+\setbeamercolor{removed}{fg=warn,bg=removedbg}
+\setbeamercolor{added}{fg=meaning,bg=addedbg}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{structure}{fg=lang}
+\setbeamercolor{code}{fg=ink,bg=white}
+\setbeamercolor{aside}{fg=ink,bg=white}
+\setbeamercolor{result}{fg=white,bg=meaning}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{\hfill\color{muted}\scriptsize\insertframenumber\,/\,\inserttotalframenumber\hspace{6mm}\vspace{3mm}}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{frametitle}{\vspace{3mm}\insertframetitle\par\vspace{1mm}}
+\setbeamertemplate{itemize items}[circle]
+\newcommand{\eyebrow}[1]{{\color{muted}\fontsize{8}{10}\selectfont #1\par}\vspace{2mm}}
+\newcommand{\paneltitle}[2]{{\color{#1}\bfseries\fontsize{10}{12}\selectfont #2\par}\vspace{1mm}}
+\newcommand{\takeaway}[1]{\vfill{\small\bfseries #1}\par}
+\newcommand{\source}[2]{{\fontsize{6.5}{8}\selectfont\color{muted}\href{#1}{#2}}}
+\newcommand{\layer}[3]{\begin{beamercolorbox}[wd=\linewidth,sep=2mm]{aside}
+  {\color{#1}\bfseries\fontsize{8.5}{10}\selectfont #2\par}\vspace{0.6mm}
+  {\fontsize{8}{10}\selectfont #3\par}
+\end{beamercolorbox}\vspace{1.5mm}}
+\graphicspath{{assets/}}
+
+\newcommand{\paperpdf}{../Zim/Статьи/Последовательность/metals-12-01531.pdf}
+\newcommand{\study}{\href{https://doi.org/10.3390/met12091531}{Liu и соавт. · Metals, 2022 · DOI 10.3390/met12091531}}
+\newcommand{\chip}[2]{\hyperlink{#1}{\textcolor{lang}{\textbf{#2}}}}
+\newcommand{\capline}[1]{{\color{muted}\fontsize{9}{12}\selectfont #1\par}\vspace{4mm}}
+\newcommand{\rowtopic}[3]{\begin{beamercolorbox}[wd=\linewidth,sep=3mm]{aside}
+{\color{#1}\bfseries #2\par}\vspace{1mm}#3\par\end{beamercolorbox}\vspace{2.6mm}}
+\newcommand{\ask}[1]{\begin{beamercolorbox}[wd=\linewidth,sep=4mm]{added}
+{\color{meaning}\bfseries Текст запроса\par}\vspace{1.5mm}{\large #1\par}\end{beamercolorbox}}
+\newcommand{\bottomline}[1]{\vfill{\color{ink}\bfseries #1\par}\vspace{3mm}}
+\setbeamertemplate{footline}{\hspace{7mm}\color{muted}\scriptsize\chip{map}{Содержание}\hspace{6mm}\chip{memo}{Памятка}\hfill Рабочая тетрадь технолога\hspace{5mm}\insertframenumber\,/\,\inserttotalframenumber\hspace{7mm}\vspace{3mm}}
+\setbeamerfont{frametitle}{size=\LARGE,series=\bfseries}
+\setbeamertemplate{frametitle}{\vspace{5mm}\insertframetitle\par\vspace{1mm}}

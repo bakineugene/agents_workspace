@@ -1,0 +1,59 @@
+\begin{frame}[t,label=review]{Статья о 55SiCr. Что изменили в опыте?}
+\capline{03\quad /\quad ЛАБОРАТОРНАЯ РАБОТА LIU И СОАВТОРОВ\quad ·\quad СТРАНИЦА 3 PDF}
+{\large Авторы поменяли порядок ввода комплексного раскислителя Si–Ca–Ba и легирующих добавок. Сравни, как выглядит каждое решение.\par}
+\vspace{6mm}
+\rowtopic{lang}{Схема A\quad ·\quad сначала раскисление}{Si–Ca–Ba\quad →\quad ферросилиций, ферромарганец и феррохром}
+\rowtopic{tech}{Схема B\quad ·\quad сначала легирование}{Ферросилиций, ферромарганец и феррохром\quad →\quad Si–Ca–Ba}
+\vspace{3mm}
+{\small\color{lang}\study\par}
+\bottomline{Вопрос к статье. Во сколько раз изменился средний размер включений?}
+\end{frame}
+
+\begin{frame}[t,label=prompt]{Codex. Первый запрос по оригиналу}
+\capline{04\quad /\quad МЕНЮ ПРИЛОЖЕНИЙ → «CODEX — ТЕТРАДЬ ZIM»}
+При первом запуске войди через ChatGPT, если появится запрос. В терминале вставь текст сочетанием \textbf{Ctrl+Shift+V} и нажми \textbf{Enter}.\par
+\vspace{5mm}
+\ask{Прочитай оригинал статьи о стали 55SiCr в этой тетради. Чем отличались схемы A и B? Можно ли по приведённым данным сказать, во сколько раз уменьшился средний размер включений? Укажи числа, единицы и страницы PDF. Файлы пока не меняй.}
+\vspace{6mm}
+\rowtopic{meaning}{Где найти готовый текст}{В Zim открой «С чего начать» → «Первая проба». Можно скопировать запрос оттуда и добавить свой вопрос по статье.}
+\bottomline{До следующего слайда попробуй сам сформулировать ответ по пункту 2 выводов на с. 13.}
+\end{frame}
+
+\begin{frame}[t,label=images]{Что именно измеряли на снимках?}
+\capline{05\quad /\quad ФРАГМЕНТЫ РИСУНКОВ 3 И 6\quad ·\quad ПЕРВЫЙ РЯД В КАЖДОЙ СЕРИИ}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.487\textwidth}
+{\large\color{lang}\bfseries A\quad Сначала раскисление\par}\vspace{3mm}
+\includegraphics[page=5,trim=169bp 568bp 148bp 183bp,clip,width=\linewidth]{\paperpdf}
+\par\vspace{2mm}Рис. 3, с. 5. Посмотри на форму частиц и масштабные линейки.\par
+\end{column}
+\begin{column}{.487\textwidth}
+{\large\color{tech}\bfseries B\quad Сначала легирование\par}\vspace{3mm}
+\includegraphics[page=9,trim=170bp 643bp 120bp 98bp,clip,width=\linewidth]{\paperpdf}
+\par\vspace{2mm}Рис. 6, с. 9. Можно ли по трём выбранным снимкам судить обо всей серии?\par
+\end{column}
+\end{columns}
+\vspace{5mm}
+{\footnotesize\color{muted}\study\quad ·\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Фрагменты увеличены.\par}
+\bottomline{Сравнивай размеры по масштабной линейке каждого кадра.}
+\end{frame}
+
+\begin{frame}[t,label=answer]{Почему нельзя просто разделить 5 на 3}
+\capline{06\quad /\quad ПРОВЕРКА ОТВЕТА\quad ·\quad СТРАНИЦА 13 PDF, РАЗДЕЛ 5, ПУНКТ 2}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}\rowtopic{lang}{Схема A}{\textbf{Длина более 5 мкм}\par У отдельных включений неправильной формы.}\end{column}
+\begin{column}{.485\textwidth}\rowtopic{tech}{Схема B}{\textbf{Диаметр менее 3 мкм}\par У большинства сферических включений.}\end{column}
+\end{columns}
+\vspace{3mm}
+\rowtopic{warn}{Два разных показателя}{В первом случае речь идёт об отдельных частицах, во втором — о большинстве. Ни одно из этих чисел не задаёт среднее по серии.}
+\rowtopic{meaning}{Уточнение для Codex}{«Есть ли в статье распределения по одной и той же метрике для обеих схем? Покажи источник. Если данных мало, перечисли, чего не хватает».}
+\bottomline{По этим двум порогам кратность изменения среднего определить нельзя.}
+\end{frame}
+
+\begin{frame}[t,label=save]{Что оставить в тетради после разговора}
+\capline{07\quad /\quad ZIM → СТАТЬИ → ПОСЛЕДОВАТЕЛЬНОСТЬ}
+\rowtopic{lang}{Источник}{Liu и соавторы, 2022. Сталь 55SiCr. Схемы обработки на с. 3, вывод о размерах на с. 13. Оригинал прикреплён к странице.}
+\rowtopic{meaning}{Проверенный вывод}{В схеме B авторы описывают более мелкие сферические включения. По указанным порогам нельзя рассчитать изменение среднего размера.}
+\rowtopic{tech}{Вопрос для следующего опыта}{Что важнее для оценки результата — типичный размер включений или частота крупных частиц? Как измерять этот показатель в каждой серии?}
+\bottomline{Попроси Codex создать подстраницу, указать источник и отдельно записать твои замечания.}
+\end{frame}
