@@ -1,0 +1,18 @@
+{
+  "ferro": {
+    "source": "Zim", "folder": "Zim", "launcher": "ferro-zim",
+    "title": "Рабочая тетрадь", "agent_title": "Тетрадь Zim",
+    "science": true,
+    "skills": ["ferro-news", "ferro-paper", "citation-management", "literature-review", "scientific-critical-thinking", "statistical-analysis", "pymatgen", "design-of-experiments", "causal-inference-root-cause", "materials-skills-guide"]
+  },
+  "electronics": {
+    "source": "profiles/electronics", "folder": "Electronics", "launcher": "lab-electronics",
+    "title": "Электроника", "agent_title": "Электроника",
+    "skills": ["datasheet-review", "circuit-debug", "design-of-experiments", "causal-inference-root-cause", "scientific-critical-thinking"]
+  },
+  "general": {
+    "source": "profiles/general", "folder": "Notebook", "launcher": "lab-notebook",
+    "title": "Моя тетрадь", "agent_title": "Моя тетрадь",
+    "skills": ["design-of-experiments", "causal-inference-root-cause", "scientific-critical-thinking"]
+  }
+}

@@ -1,0 +1,10 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+
+====== Какую помощь запросить ======
+
+* scientific-critical-thinking — проверь, чем подтверждён вывод и где допущение.
+* design-of-experiments — помоги построить сравнение, меняя по одному фактору.
+* causal-inference-root-cause — предложи разные объяснения и способ их различить.
+
+[[:Главная]]

@@ -1,17 +1,31 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-case "${1:-}" in
-  --help|-h) echo "bash install.sh [--no-apt | --notebook-only | --check]"; exit 0 ;;
-  ""|--no-apt|--notebook-only|--check) mode=${1:-full} ;;
-  *) echo "Неизвестный параметр. См. --help" >&2; exit 2 ;;
-esac
+profile=ferro
+mode=full
+while (( $# )); do
+  case $1 in
+    --help|-h) echo "bash install.sh [--profile NAME] [--no-apt | --notebook-only | --check]"; exit 0 ;;
+    --profile) profile=${2:?Укажите профиль}; shift ;;
+    --no-apt|--notebook-only|--check)
+      [[ $mode == full ]] || { echo "Выберите один режим"; exit 2; }
+      mode=$1 ;;
+    *) echo "Неизвестный параметр. См. --help" >&2; exit 2 ;;
+  esac
+  shift
+done
 [[ $EUID != 0 ]] || { echo "Запустите без sudo от имени владельца тетради." >&2; exit 1; }
-book="$HOME/Agents/Zim"
+settings=$(python3 notebooks.py "$profile" settings)
+mapfile -t config <<< "$settings"
+book=${config[0]}
+launcher=${config[1]}
+title=${config[2]}
+agent_title=${config[3]}
+science=${config[4]}
 base="$HOME/.local/share/ferro"
 bin="$HOME/.local/bin"
 export PATH="$bin:$PATH"
-if [[ $mode == --check ]]; then exec python3 check.py "$book" --full; fi
+if [[ $mode == --check ]]; then exec python3 check.py --profile "$profile" "$book" --full; fi
 if [[ $mode != --notebook-only ]]; then
   [[ $(uname -sm) == 'Linux x86_64' ]] || { echo 'Нужна Ubuntu x86-64'; exit 1; }
   for flag in sse4_2 popcnt; do grep -qw "$flag" /proc/cpuinfo || { echo "CPU без $flag"; exit 1; }; done
@@ -20,17 +34,9 @@ if [[ $mode == full ]]; then
   sudo apt-get update
   sudo apt-get install -y zim git python3-venv poppler-utils curl ca-certificates desktop-file-utils
 fi
-python3 check.py Zim
-if [[ -e "$book" || -L "$book" ]]; then
-  echo "Существующая тетрадь сохранена без изменений: $book"
-  python3 check.py "$book"
-else
-  mkdir -p "$HOME/Agents"
-  staging=$(mktemp -d "$HOME/Agents/.zim-install.XXXXXX")
-  cp -R Zim/. "$staging/"
-  mv -nT "$staging" "$book"
-  [[ ! -e "$staging" ]]
-fi
+python3 check.py --profile "$profile"
+python3 notebooks.py "$profile" install
+python3 check.py --profile "$profile" "$book"
 if [[ $mode == --notebook-only ]]; then exit 0; fi
 mkdir -p "$base" "$bin" "$HOME/Sources"
 tmp=$(mktemp -d)
@@ -68,6 +74,7 @@ done < cli.lock
 codex --version
 opencode --version
 
+if [[ $science == 1 ]]; then
 if [[ ! -x "$base/tools/bin/uv" ]]; then
   python3 -m venv "$base/tools"
   "$base/tools/bin/pip" install --only-binary=:all: uv==0.14.0
@@ -104,17 +111,18 @@ for repo in K-Dense-AI/scientific-agent-skills BaratiLab/materials-skills hongyu
   git -C "$clone" checkout --detach "$rev"
   mv -T "$clone" "$dest"
 done
+fi
 apps="$HOME/.local/share/applications"
 mkdir -p "$apps"
 for tool in zim codex opencode; do
-  file="$apps/ferro-zim-$tool.desktop"
-  label="Codex — Тетрадь Zim"; icon=utilities-terminal; terminal=true
-  if [[ $tool == opencode ]]; then label="OpenCode — Тетрадь Zim"; fi
+  file="$apps/$launcher-$tool.desktop"
+  label="Codex — $agent_title"; icon=utilities-terminal; terminal=true
+  if [[ $tool == opencode ]]; then label="OpenCode — $agent_title"; fi
   if [[ $tool == zim ]]; then
-    label="Рабочая тетрадь"; icon=zim; terminal=false; file="$apps/ferro-zim.desktop"
-    line="/usr/bin/zim \"$book\" Главная"
+    label="$title"; icon=zim; terminal=false; file="$apps/$launcher.desktop"
+    line="\"$(command -v zim)\" \"$book\" Главная"
   else
-    line="/usr/bin/env \"PATH=$bin:/usr/local/bin:/usr/bin:/bin:/snap/bin\" \"$(command -v "$tool")\""
+    line="/usr/bin/env \"PATH=$(dirname "$(command -v "$tool")"):$bin:/usr/local/bin:/usr/bin:/bin:/snap/bin\" \"$(command -v "$tool")\""
   fi
   [[ ! -e $file ]] || continue
   cat > "$tmp/launcher.desktop" <<DESKTOP
@@ -131,5 +139,5 @@ DESKTOP
   cp -n "$tmp/launcher.desktop" "$file"
 done
 if [[ -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]]; then zim --index "$book"; fi
-python3 check.py "$book" --full
-echo "Готово. Откройте «Рабочая тетрадь» в меню приложений."
+python3 check.py --profile "$profile" "$book" --full
+echo "Готово. Откройте «$title» в меню приложений."

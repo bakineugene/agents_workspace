@@ -1,0 +1,62 @@
+"""Profile registry and safe initial composition of Zim notebooks."""
+import json
+from pathlib import Path
+import re
+import shutil
+import tempfile
+
+ROOT = Path(__file__).resolve().parent
+PROFILES = json.loads((ROOT / "profiles.json").read_text())
+for field in ("folder", "launcher"):
+    values = [p[field] for p in PROFILES.values()]
+    if len(set(values)) != len(values) or not all(re.fullmatch(r"[a-zA-Z0-9_-]+", v) for v in values):
+        raise ValueError(f"Duplicate or invalid {field}")
+
+
+def template(profile):
+    return ROOT / profile["source"]
+
+
+def destination(profile):
+    return Path.home() / "Agents" / profile["folder"]
+
+
+def skill_path(profile, name):
+    local = template(profile) / ".agents/skills" / name
+    return local if local.is_dir() else ROOT / "Zim/.agents/skills" / name
+
+
+def install(profile):
+    book = destination(profile)
+    if book.is_symlink():
+        raise SystemExit(f"Путь к тетради является ссылкой: {book}")
+    if book.exists():
+        print(f"Существующая тетрадь сохранена без изменений: {book}")
+        return
+    book.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=book.parent) as tmp:
+        stage = Path(tmp) / 'book'
+        shutil.copytree(template(profile), stage, ignore=shutil.ignore_patterns('.zim', '__pycache__'))
+        target = stage / '.agents/skills'
+        target.mkdir(parents=True, exist_ok=True)
+        for name in profile["skills"]:
+            if not (target/name).exists():
+                shutil.copytree(skill_path(profile, name), target/name)
+        if not (stage/'opencode.json').exists():
+            shutil.copyfile(ROOT/'Zim/opencode.json', stage/'opencode.json')
+        stage.rename(book)
+    print(f"Создана тетрадь {book}")
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("profile", choices=PROFILES)
+    parser.add_argument("operation", choices=["install", "settings"])
+    args = parser.parse_args()
+    p = PROFILES[args.profile]
+    if args.operation == "install":
+        install(p)
+    else:
+        print(destination(p), p["launcher"], p["title"], p["agent_title"],
+              int(p.get("science", False)), sep="\n")
